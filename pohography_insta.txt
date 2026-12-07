@@ -1,0 +1,27 @@
+<section id="photographer" class="services section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Photography</h2>
+        <p>As a digital media enthusiast, I am deeply passionate about capturing moments of natural phenomena that
+          grab
+          my eyes with significance.
+          Each photograph is a testament to the beauty and awe of our natural world, allowing others to experience
+          these
+          remarkable sights as if they were there in the moment. While travalling diffrent part of the world i took
+          those and gather them in my instagram which I share here, using facebook API. </p>
+      </div>
+      <!-- End Section Title -->
+
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-12 service-item item-red icon position-relative" data-aos="fade-up" data-aos-delay="100">
+            <div id="instafeed-container" style="width: 100%; height: auto; position: relative;"></div>
+            <button class="btn btn-outline-success" id="refresh-button" style="margin-top: 20px;">Press to load more from <i class="bi bi-instagram"></i></button>
+          </div>
+        </div>
+      </div>
+      </div>
+      </div>
+
+    </section>
