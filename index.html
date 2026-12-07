@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kazi Nazmul Huda | Lead Backend Architect</title>
+    <meta name="description" content="A high-end, AI-powered professional portfolio for Kazi Nazmul Huda, featuring interactive elements, glassmorphism design, and a Gemini-powered personal assistant.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="boot-loader">
+        <div class="boot-ring"></div>
+        <div class="mt-6 font-mono text-[10px] text-cyan-400 tracking-[0.6em] animate-pulse">ESTABLISHING_NEURAL_LINK</div>
+    </div>
+
+    <div class="blueprint-overlay"></div>
+    <div class="mesh-glow"></div>
+    <div id="root"></div>
+    
+    <script type="module" src="/index.tsx"></script>
+
+    <script>
+        window.hideAppLoader = () => {
+            const loader = document.getElementById('boot-loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.remove(), 1000);
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "Kazi Nazmul Huda - Innovative Portfolio",
+  "description": "A high-end, AI-powered professional portfolio for Kazi Nazmul Huda, featuring interactive elements, glassmorphism design, and a Gemini-powered personal assistant.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
