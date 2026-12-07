@@ -1,3 +1,6 @@
+import pioPhoto from './assets/img/testimonials/pio.jpg';
+import incyproPhoto from './assets/img/testimonials/incypro.jpg';
+
 export interface FlagshipProject {
   id: string;
   title: string;
@@ -198,14 +201,14 @@ export const PORTFOLIO_DATA = {
       role: 'Consultant, P.I.O Soft tech',
       content:
         'I worked with Huda in the same team, he is really a reliable developer with very clear objectives. He has also a very professional attitude and a calm personality that is really an add-value while working with him.',
-      image: '/assets/img/testimonials/pio.jpg'
+      image: pioPhoto
     },
     {
       name: 'Dawinder Singh',
       role: 'Managing Director, Incypro GmbH',
       content:
         'Mr. Huda played an instrumental role in developing and maintaining our internal CRM software. His proficiency in PHP and understanding of web development best practices have enabled him to create efficient and effective solutions that have improved our business process and enhance our user experiences.',
-      image: '/assets/img/testimonials/incypro.jpg'
+      image: incyproPhoto
     }
   ],
   contact: {

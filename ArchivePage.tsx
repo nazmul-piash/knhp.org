@@ -85,7 +85,7 @@ export default function ArchivePage({ onBackHome }: ArchivePageProps) {
               Extended Project Archive.
             </h1>
             <p className="mt-5 text-base sm:text-lg text-zinc-400 font-light leading-relaxed max-w-xl">
-              Eleven live web applications, portals, language tools, and AI workspaces built and deployed independently to keep the main showcase concise.
+              A curated directory of live web applications, advisor portals, language tools, and AI workspaces built and deployed across diverse domains.
             </p>
           </div>
 
@@ -94,12 +94,14 @@ export default function ArchivePage({ onBackHome }: ArchivePageProps) {
               <p className="text-2xl font-bold text-white">
                 {PORTFOLIO_DATA.deployedApps.length}
               </p>
-              <p className="text-xs text-zinc-500 mt-0.5">Live Deployments</p>
+              <p className="text-xs text-zinc-500 mt-0.5">Live Apps</p>
             </div>
             <div className="h-8 w-px bg-white/10" aria-hidden="true" />
             <div>
-              <p className="text-2xl font-bold text-white">6</p>
-              <p className="text-xs text-zinc-500 mt-0.5">Product Domains</p>
+              <p className="text-2xl font-bold text-white">
+                {new Set(PORTFOLIO_DATA.deployedApps.map((a) => a.category)).size}
+              </p>
+              <p className="text-xs text-zinc-500 mt-0.5">Categories</p>
             </div>
           </div>
         </motion.header>
@@ -214,7 +216,7 @@ export default function ArchivePage({ onBackHome }: ArchivePageProps) {
               No applications matched
             </h2>
             <p className="text-sm text-zinc-400 font-light mb-6">
-              Adjust your search term or reset the category filter to view all eleven Netlify builds.
+              Adjust your search term or reset the category filter to browse all deployed applications.
             </p>
             <button
               type="button"

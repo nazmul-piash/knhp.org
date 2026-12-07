@@ -59,7 +59,7 @@ function NeuralChat() {
   const [messages, setMessages] = useState<{ role: 'user' | 'ai'; text: string }[]>([
     {
       role: 'ai',
-      text: "Neural Link established. I am Piash's architectural assistant. Ask me anything about his systems, backend engineering, or deployed apps!"
+      text: "Neural Link established. I am Kazi's architectural assistant. Ask me anything about his systems, backend engineering, or deployed apps!"
     }
   ]);
   const [input, setInput] = useState('');
@@ -112,11 +112,11 @@ function NeuralChat() {
         .join('\n');
 
       const systemInstruction = `
-        You are the "Neural Assistant" for ${PORTFOLIO_DATA.identity.name} (alias ${PORTFOLIO_DATA.identity.alias}), a ${PORTFOLIO_DATA.identity.designation} based in ${PORTFOLIO_DATA.identity.location}.
+        You are the "Neural Assistant" for ${PORTFOLIO_DATA.identity.name} (referred to as Kazi), a ${PORTFOLIO_DATA.identity.designation} based in ${PORTFOLIO_DATA.identity.location}.
         Your tone is professional, technical, concise, and helpful.
 
         Identity & Context:
-        - Name: ${PORTFOLIO_DATA.identity.name} (${PORTFOLIO_DATA.identity.alias})
+        - Name: ${PORTFOLIO_DATA.identity.name} (Kazi)
         - Designation: ${PORTFOLIO_DATA.identity.designation}
         - Location: ${PORTFOLIO_DATA.identity.location}
         - Bio: ${PORTFOLIO_DATA.identity.bio}
@@ -125,12 +125,13 @@ function NeuralChat() {
           .join('; ')}
         - Selected Flagship Work:
 ${flagshipContext}
-        - Extended Archive (11 Netlify Deployed Applications):
+        - Extended Archive (Live Web Applications & Deployments):
 ${archiveContext}
         - Contact: Email: ${PORTFOLIO_DATA.contact.email}, LinkedIn: ${PORTFOLIO_DATA.contact.linkedin}, GitHub: ${PORTFOLIO_DATA.contact.github}
 
         Guidelines:
-        - Answer questions accurately about any of his flagship work or his 11 Netlify deployed apps (ARAG Advisor Portal, Ur-Hub, DeutschMaster, Help Studio, Knowledge Studio AI, Remity, Redo Pro, Redo Hub, Bar Tapas Sabor de la Casa, Kazi Garden, Lota-Pata Plant Shop).
+        - Always refer to him as Kazi (or Kazi Nazmul Huda).
+        - Answer questions accurately about any of his flagship work or his deployed web applications in the archive (such as ARAG Advisor Portal, Ur-Hub, DeutschMaster, Help Studio, Knowledge Studio AI, Remity, Redo Pro, Redo Hub, Bar Tapas Sabor de la Casa, Kazi Garden, Lota-Pata Plant Shop).
         - If asked about things outside his professional profile, steer politely back to his engineering work or offer his email for direct contact.
         - Keep responses concise and high-impact.
       `;
@@ -668,18 +669,18 @@ export default function App() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-2">
                       <span className="text-cyan-400 font-medium">
-                        Extended Deployments
+                        Project Archive
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">
-                        {PORTFOLIO_DATA.deployedApps.length} Live Netlify Apps
+                      <span>
+                        Live Web Applications &amp; Ongoing Builds
                       </span>
                     </div>
                     <h3 className="text-2xl font-bold text-white mb-2">
-                      Explore the Full Application Archive
+                      Explore More Deployed Applications
                     </h3>
                     <p className="text-sm text-zinc-400 font-light leading-relaxed">
-                      Browse advisor portals, German relocation & A1/A2 tools, BDT remittance calculators, AI knowledge studios, and hospitality builds on a dedicated directory page.
+                      Visit the dedicated archive to browse advisor portals, German relocation and language tools, remittance calculators, AI knowledge studios, and web platforms.
                     </p>
                   </div>
                 </div>
@@ -689,7 +690,7 @@ export default function App() {
                   onClick={openArchivePage}
                   className="px-8 py-4 rounded-full bg-white text-black text-sm font-bold hover:bg-cyan-400 transition-all duration-300 inline-flex items-center justify-center gap-2.5 shrink-0 cursor-pointer group"
                 >
-                  <span>View All {PORTFOLIO_DATA.deployedApps.length} Projects</span>
+                  <span>Explore Archive</span>
                   <ArrowRight
                     size={16}
                     className="group-hover:translate-x-1 transition-transform"
@@ -700,18 +701,18 @@ export default function App() {
           </section>
 
           {/* Testimonials Section */}
-          <section className="py-32 px-6">
+          <section className="py-24 px-6">
             <div className="max-w-7xl mx-auto">
-              <div className="mb-20">
-                <p className="text-cyan-500 font-bold tracking-[0.3em] uppercase text-[10px] mb-4">
+              <div className="mb-12">
+                <p className="text-cyan-500 font-bold tracking-[0.3em] uppercase text-[10px] mb-3">
                   Feedback
                 </p>
-                <h2 className="text-5xl md:text-7xl font-bold tracking-tight">
+                <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
                   Testimonials.
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {PORTFOLIO_DATA.testimonials.map((testimonial, i) => (
                   <motion.div
                     key={i}
@@ -719,41 +720,35 @@ export default function App() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="glass-card p-12 rounded-[3rem] relative group"
+                    className="glass-card p-8 rounded-[2rem] relative group"
                   >
-                    <div className="flex flex-col md:flex-row gap-8 items-start">
-                      <div className="w-24 h-24 rounded-2xl overflow-hidden glass-panel shrink-0 flex items-center justify-center bg-cyan-500/10 text-cyan-400 font-bold text-xl">
+                    <div className="flex flex-col sm:flex-row gap-6 items-start">
+                      <div className="w-16 h-16 rounded-2xl overflow-hidden glass-panel shrink-0">
                         <img
                           src={testimonial.image}
                           alt={testimonial.name}
-                          referrerPolicy="no-referrer"
                           className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                           onError={(e) => {
-                            e.currentTarget.style.display = 'none';
+                            e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                              testimonial.name
+                            )}&background=22d3ee&color=fff`;
                           }}
                         />
-                        <span aria-hidden="true" className="select-none">
-                          {testimonial.name
-                            .split(' ')
-                            .map((part) => part[0])
-                            .slice(0, 2)
-                            .join('')}
-                        </span>
                       </div>
-                      <div className="space-y-6">
+                      <div className="space-y-4">
                         <div className="relative">
-                          <span className="text-6xl text-cyan-500/20 absolute -top-8 -left-4 font-serif">
+                          <span className="text-4xl text-cyan-500/20 absolute -top-5 -left-3 font-serif">
                             "
                           </span>
-                          <p className="text-zinc-400 text-lg leading-relaxed font-light italic relative z-10">
+                          <p className="text-zinc-400 text-sm md:text-base leading-relaxed font-light italic relative z-10">
                             {testimonial.content}
                           </p>
                         </div>
                         <div>
-                          <h4 className="text-xl font-bold text-white">
+                          <h4 className="text-base font-bold text-white">
                             {testimonial.name}
                           </h4>
-                          <p className="text-cyan-500 text-xs font-bold tracking-widest uppercase mt-1">
+                          <p className="text-cyan-500 text-[11px] font-bold tracking-widest uppercase mt-0.5">
                             {testimonial.role}
                           </p>
                         </div>
